@@ -11,9 +11,17 @@ class DetailsUserServices {
         id: user_id
       },
       select: {
+        id: true,
         name: true,
         email: true,
-        endereco: true
+        endereco: true,
+        subscriptions: {
+          select: {
+            id: true,
+            priceId: true,
+            status: true
+          }
+        }
       }
     })
 
