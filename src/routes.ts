@@ -3,6 +3,7 @@ import { CreateUserController } from './controllers/user/CreateUserController.js
 
 const router = Router()
 
-router.get('/user', CreateUserController.prototype.handle)
+// ! Rotas do Usuario
+router.post('/user', new CreateUserController().handle)
 
 export { router }
