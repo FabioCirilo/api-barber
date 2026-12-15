@@ -11,3 +11,67 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User {
+  id String @id @default(uuid())
+  name String
+  email String @unique
+  endereco String?
+  password String
+  stripe_customer_id String?
+  craatedAt DateTime? @default(now())
+  updateAt DateTime? @default(now())
+ 
+  subscriptions Subscription? // relacao de 1 para 1
+  haircuts Haircut[] // 1 user pode ter varios modelos de cortes: 1 - M
+  services Service[]
+
+
+  @@map("users")
+}
+
+model Subscription {
+  id String @id
+  status String
+  priceId String
+  userId String @unique
+  craatedAt DateTime? @default(now())
+  updateAt DateTime? @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("subscriptions")
+}
+
+model Haircut {
+  id String @id @default(uuid())
+  name String
+  price Float
+  userId String
+  status Boolean @default(true)
+  craatedAt DateTime? @default(now())
+  updateAt DateTime? @default(now())
+
+  services Service[]
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("haircuts")
+}
+
+model Service {
+  id String @id @default(uuid())
+  customer String
+  haircutId String
+  userId String
+  craatedAt DateTime? @default(now())
+  updateAt DateTime? @default(now())
+
+  haircut Haircut @relation(fields: [haircutId], references: [id])
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("services")
+}
+
+
+
