@@ -1,3 +1,4 @@
+import { hash } from 'bcryptjs'
 import prismaClient from '../../prisma/index.js'
 
 interface UserRequest {
@@ -22,11 +23,15 @@ class CreateUserService {
       throw new Error('User already exist')
     }
 
+    // ! Criptografar a password
+    const passwordHash = await hash(password, 8)
+
+    // * Criar usuario
     const user = await prismaClient.user.create({
       data: {
         name: name,
         email: email,
-        password: password
+        password: passwordHash
       },
       select: {
         name: true,
