@@ -3,9 +3,11 @@ import { DetailsUserServices } from '../../services/user/DetailsUserServices.js'
 
 class DetailsUserController {
   async handle(req: Request, res: Response) {
+    const user_id = req.body
+
     const detailsUser = new DetailsUserServices()
 
-    const user = await detailsUser.execute()
+    const user = await detailsUser.execute({ user_id })
 
     return res.json(user)
   }
