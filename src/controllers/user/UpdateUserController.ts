@@ -1,0 +1,17 @@
+import type { Request, Response } from 'express'
+import { UpdateUserService } from '../../services/user/UpdateUserService.js'
+
+class UpdateUserController {
+  async handle(req: Request, res: Response) {
+    const { name, endereco } = req.body
+    const user_id = req.user_id as string
+
+    const updateUser = new UpdateUserService()
+
+    const user = await updateUser.execute({ user_id, name, endereco })
+
+    return res.json(user)
+  }
+}
+
+export { UpdateUserController }
