@@ -6,8 +6,6 @@ interface HaircutsRequest {
   user_id: string
 }
 
-// * Verificar se ele e premium
-
 class CreateHaircutsServices {
   async execute({ name, price, user_id }: HaircutsRequest) {
     if (!name || !price) {
@@ -18,6 +16,16 @@ class CreateHaircutsServices {
     const myHaircuts = await prismaClient.haircut.count({
       where: {
         userId: user_id
+      }
+    })
+
+    // * Verificar se ele e premium
+    const user = await prismaClient.user.findFirst({
+      where: {
+        id: user_id
+      },
+      include: {
+        subscriptions: true
       }
     })
 
