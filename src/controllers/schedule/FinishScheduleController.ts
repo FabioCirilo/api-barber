@@ -3,13 +3,14 @@ import { FinishScheduleServices } from '../../services/schedule/FinishScheduleSe
 
 class FinishScheduleController {
   async handle(req: Request, res: Response) {
-    const { schedule_id } = req.body
+    const schedule_id = req.query.schedule_id as string
+    const user_id = req.user_id
 
     const finishSchedule = new FinishScheduleServices()
 
-    const schedule = await finishSchedule.execute({ schedule_id })
+    const schedule = await finishSchedule.execute({ schedule_id, user_id })
 
-    return res.send()
+    return res.json(schedule)
   }
 }
 
