@@ -29,6 +29,11 @@ class CreateHaircutsServices {
       }
     })
 
+    // * Criar validacao ou limite
+    if (myHaircuts >= 4 && user?.subscriptions?.status !== 'active') {
+      throw new Error('Nao autorizado')
+    }
+
     const haircuts = await prismaClient.haircut.create({
       data: {
         name,
@@ -38,7 +43,8 @@ class CreateHaircutsServices {
       select: {
         id: true,
         name: true,
-        price: true
+        price: true,
+        userId: true
       }
     })
 
