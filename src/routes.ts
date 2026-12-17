@@ -7,6 +7,7 @@ import { UpdateUserController } from './controllers/user/UpdateUserController.js
 import { CreateHaircutsController } from './controllers/haircuts/CreateHaircutsController.js'
 import { ListHaircutController } from './controllers/haircuts/ListHaircutController.js'
 import { UpdateHaircutController } from './controllers/haircuts/UpdateHaircutController.js'
+import { CheckSubscriptionController } from './controllers/haircuts/CheckSubscriptionController.js'
 
 const router = Router()
 
@@ -20,5 +21,10 @@ router.put('/users', isAuthenticated, new UpdateUserController().handle)
 router.post('/haircuts', isAuthenticated, new CreateHaircutsController().handle)
 router.get('/haircuts', isAuthenticated, new ListHaircutController().handle)
 router.put('/haircut', isAuthenticated, new UpdateHaircutController().handle)
+router.get(
+  '/subscription',
+  isAuthenticated,
+  new CheckSubscriptionController().handle
+)
 
 export { router }
