@@ -13,7 +13,7 @@ class ListScheduleServices {
       select: {
         id: true,
         customer: true,
-        haircutId: true
+        haircut: true
       }
     })
 
