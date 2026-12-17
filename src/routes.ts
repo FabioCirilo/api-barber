@@ -10,6 +10,7 @@ import { UpdateHaircutController } from './controllers/haircuts/UpdateHaircutCon
 import { CheckSubscriptionController } from './controllers/haircuts/CheckSubscriptionController.js'
 import { CountHaircutController } from './controllers/haircuts/CountHaircutController.js'
 import { DetailHaircutController } from './controllers/haircuts/DetailHaircutController.js'
+import { CreateScheduleController } from './controllers/schedule/CreateScheduleController.js'
 
 const router = Router()
 
@@ -37,6 +38,13 @@ router.get(
   '/haircut/detail',
   isAuthenticated,
   new DetailHaircutController().handle
+)
+
+// ! Rotas para cadastrar clientes / Servicos
+router.post(
+  '/schedules',
+  isAuthenticated,
+  new CreateScheduleController().handle
 )
 
 export { router }
