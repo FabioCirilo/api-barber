@@ -22,7 +22,7 @@ router.post('/haircuts', isAuthenticated, new CreateHaircutsController().handle)
 router.get('/haircuts', isAuthenticated, new ListHaircutController().handle)
 router.put('/haircut', isAuthenticated, new UpdateHaircutController().handle)
 router.get(
-  '/subscription',
+  '/haircut/check',
   isAuthenticated,
   new CheckSubscriptionController().handle
 )
