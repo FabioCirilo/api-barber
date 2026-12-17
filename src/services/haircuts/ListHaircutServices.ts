@@ -11,10 +11,6 @@ class ListHaircutServices {
       where: {
         userId: user_id,
         status: status === 'true' ? true : false
-      },
-      select: {
-        name: true,
-        price: true
       }
     })
 

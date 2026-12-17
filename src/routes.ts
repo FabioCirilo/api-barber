@@ -9,6 +9,7 @@ import { ListHaircutController } from './controllers/haircuts/ListHaircutControl
 import { UpdateHaircutController } from './controllers/haircuts/UpdateHaircutController.js'
 import { CheckSubscriptionController } from './controllers/haircuts/CheckSubscriptionController.js'
 import { CountHaircutController } from './controllers/haircuts/CountHaircutController.js'
+import { DetailHaircutController } from './controllers/haircuts/DetailHaircutController.js'
 
 const router = Router()
 
@@ -31,6 +32,11 @@ router.get(
   '/haircut/count',
   isAuthenticated,
   new CountHaircutController().handle
+)
+router.get(
+  '/haircut/detail',
+  isAuthenticated,
+  new DetailHaircutController().handle
 )
 
 export { router }
