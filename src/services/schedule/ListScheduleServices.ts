@@ -9,6 +9,11 @@ class ListScheduleServices {
     const schedule = await prismaClient.service.findMany({
       where: {
         userId: user_id
+      },
+      select: {
+        id: true,
+        customer: true,
+        haircutId: true
       }
     })
 
