@@ -12,6 +12,7 @@ import { CountHaircutController } from './controllers/haircuts/CountHaircutContr
 import { DetailHaircutController } from './controllers/haircuts/DetailHaircutController.js'
 import { CreateScheduleController } from './controllers/schedule/CreateScheduleController.js'
 import { ListScheduleController } from './controllers/schedule/ListScheduleController.js'
+import { FinishScheduleController } from './controllers/schedule/FinishScheduleController.js'
 
 const router = Router()
 
@@ -48,5 +49,10 @@ router.post(
   new CreateScheduleController().handle
 )
 router.get('/schedules', isAuthenticated, new ListScheduleController().handle)
+router.delete(
+  '/schedules',
+  isAuthenticated,
+  new FinishScheduleController().handle
+)
 
 export { router }
