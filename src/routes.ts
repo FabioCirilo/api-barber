@@ -5,6 +5,7 @@ import { DetailsUserController } from './controllers/user/DetailsUserController.
 import isAuthenticated from './middlewares/isAuthenticated.js'
 import { UpdateUserController } from './controllers/user/UpdateUserController.js'
 import { CreateHaircutsController } from './controllers/haircuts/CreateHaircutsController.js'
+import { ListHaircutController } from './controllers/haircuts/ListHaircutController.js'
 
 const router = Router()
 
@@ -16,5 +17,6 @@ router.put('/users', isAuthenticated, new UpdateUserController().handle)
 
 // ! Rotas de cortes
 router.post('/haircuts', isAuthenticated, new CreateHaircutsController().handle)
+router.get('/haircuts', isAuthenticated, new ListHaircutController().handle)
 
 export { router }
