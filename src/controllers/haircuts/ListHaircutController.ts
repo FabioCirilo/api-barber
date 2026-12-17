@@ -4,10 +4,11 @@ import { ListHaircutServices } from '../../services/haircuts/ListHaircutServices
 class ListHaircutController {
   async handle(req: Request, res: Response) {
     const user_id = req.user_id
+    const status = req.query.status as string
 
     const listHaircut = new ListHaircutServices()
 
-    const haircut = await listHaircut.execute({ user_id })
+    const haircut = await listHaircut.execute({ user_id, status })
 
     return res.json(haircut)
   }
